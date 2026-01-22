@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Tailwind v4: Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: 'Open Sans', 'Roboto', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  /* Light mode defaults */
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #1f2937; /* gray-800 */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode overrides applied to the root if class 'dark' is present on html/body,
+   but since we are using 'darkMode: class', we handle specific overrides in utility classes.
+   However, setting base variables for transition smoothness is good.
+*/
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  width: 100%;
+}
+
+/* 
+  Flat Design Utilities 
+  Replacing complex glows and gradients with simple transitions.
+*/
+
+.btn-primary {
+  @apply px-6 py-2 rounded-md font-medium transition-colors duration-200;
+  @apply bg-gray-900 text-white hover:bg-gray-700;
+  @apply dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200;
+}
+
+.card {
+  @apply p-6 rounded-lg border transition-all duration-200;
+  @apply bg-white border-gray-200 hover:shadow-lg;
+  @apply dark:bg-gray-800 dark:border-gray-700 dark:hover:shadow-black/30;
+}
+
+/* Remove old custom classes to ensure clean slate */

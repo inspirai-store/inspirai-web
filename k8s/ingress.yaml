@@ -1,0 +1,39 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: inspirai-web
+  namespace: com
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/address-type: internet
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "true"
+    alb.ingress.kubernetes.io/certificate-id: inspirai-store-tls
+spec:
+  ingressClassName: alb
+  tls:
+    - hosts:
+        - www.inspirai.store
+        - inspirai.store
+      secretName: inspirai-store-tls
+  rules:
+    - host: www.inspirai.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: inspirai-web
+                port:
+                  number: 80
+    - host: inspirai.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: inspirai-web
+                port:
+                  number: 80
