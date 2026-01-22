@@ -125,8 +125,13 @@ onMounted(() => {
         </div>
       </div>
       
-      <div class="text-center text-xs text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-8">
-        &copy; 2026 蜂巢灵创 InspirAI. All rights reserved.
+      <div class="text-center text-xs text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-8 space-y-2">
+        <p>&copy; 2025 武汉市蜂巢灵创科技有限公司 All rights reserved.</p>
+        <p>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            鄂ICP备2025140795号-1
+          </a>
+        </p>
       </div>
     </footer>
   </div>
