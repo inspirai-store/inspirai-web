@@ -1,54 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted } from 'vue'
+import { useProducts } from '@/composables/useProducts'
 
-const products = ref([
-  {
-    id: 'lingbo',
-    name: '灵波',
-    subtitle: '零界直播助手',
-    description: '专业直播工具，集投屏、弹幕、音效于一体，打造专业级直播体验。',
-    features: ['智能投屏', '弹幕管理', '音效控制'],
-    platform: 'Windows',
-    status: 'available',
-    icon: 'broadcast',
-    highlight: true // Primary product
-  },
-  {
-    id: 'qihui',
-    name: '奇绘',
-    subtitle: '奇幻儿童绘本',
-    description: 'AI 驱动的儿童绘本创作平台，让想象力跃然纸上。',
-    features: ['AI 绘图', '故事创作', '互动阅读'],
-    platform: '小程序 / 网页',
-    status: 'available',
-    icon: 'book',
-    highlight: false
-  },
-  {
-    id: 'lingying',
-    name: '灵影',
-    subtitle: '智能剪辑软件',
-    description: 'AI 赋能的视频剪辑工具，让创作更高效。',
-    features: ['智能剪辑', 'AI 特效', '一键成片'],
-    platform: 'Windows',
-    status: 'coming',
-    icon: 'video',
-    highlight: false
-  },
-  {
-    id: 'zeni-x',
-    name: 'Zeni-X',
-    subtitle: '数据管理软件',
-    description: '全能数据管理解决方案，跨平台数据同步与分析。',
-    features: ['数据同步', '智能分析', '多端协同'],
-    platform: '多端支持',
-    status: 'available',
-    icon: 'data',
-    highlight: false
-  }
-])
+// 使用产品数据 composable（支持从 OSS 动态加载，失败时使用默认数据）
+const { products, loading, isPreviewMode, loadProducts } = useProducts()
 
-const downloadUrl = ref('#')
+// 组件挂载时尝试加载远程数据
+onMounted(() => {
+  loadProducts()
+})
 </script>
 
 <template>

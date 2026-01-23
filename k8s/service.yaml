@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: inspirai-web
-  namespace: com
+  namespace: inspirai-uat
   labels:
     app: inspirai-web
 spec:
